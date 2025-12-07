@@ -6,6 +6,7 @@ const port = process.env.PORT || 3000;
 const sequelize = require('./config/database');
 const usersRoute = require("./routes/usersRoute.js");
 const healthRoute = require("./routes/healthRoute.js");
+const transactionsRoute = require("./routes/transactionsRoute.js");
 const errorHandler = require('./middleware/errorHandler');
 const logger = require('./middleware/logger');
 const AppError = require('./utils/AppError');
@@ -19,6 +20,7 @@ app.use(logger);
 // Routes
 app.use("/health", healthRoute);
 app.use("/users", usersRoute);
+app.use("/transactions", transactionsRoute);
 
 // 404 Handler - must be after all other routes
 app.use((req, res, next) => {
@@ -28,7 +30,7 @@ app.use((req, res, next) => {
 // Global Error Handler
 app.use(errorHandler);
 
-const requiredEnvVars = ['JWT_SECRET']; // Removed MONGODB_CONNECTION_STRING
+const requiredEnvVars = ['JWT_SECRET']; 
 const missingEnvVars = requiredEnvVars.filter((varName) => !process.env[varName]);
 
 if (missingEnvVars.length > 0) {
